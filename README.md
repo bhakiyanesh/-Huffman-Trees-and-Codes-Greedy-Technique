@@ -30,7 +30,8 @@ newNode->ch = ch;
 newNode->freq = freq; 
 newNode->left = newNode->right = NULL; 
 return newNode; 
-} 
+}
+
 Node* extractMin(Node* heap[], int* size) { 
 Node* min = heap[0]; 
 heap[0] = heap[--(*size)]; 
@@ -47,7 +48,8 @@ heap[i] = heap[smallest];
 heap[smallest] = temp; 
 } while (smallest != i); 
 return min; 
-} 
+}
+
 void insertHeap(Node* heap[], int* size, Node* newNode) { 
 int i = (*size)++; 
 heap[i] = newNode; 
@@ -56,13 +58,15 @@ heap[i] = heap[(i - 1) / 2];
 heap[(i - 1) / 2] = newNode; 
 i = (i - 1) / 2; 
 } 
-} 
+}
+
 void printCodes(Node* root, int arr[], int top) { 
 if (!root) return; 
 if (root->left) { 
 arr[top] = 0; 
 printCodes(root->left, arr, top + 1); 
-} 
+}
+
 if (root->right) { 
 arr[top] = 1; 
 printCodes(root->right, arr, top + 1); 
@@ -73,7 +77,8 @@ for (int i = 0; i < top; i++)
 printf("%d", arr[i]); 
 printf("\n"); 
 } 
-} 
+}
+
 int main() { 
 char chars[] = {'A', 'B', 'C', 'D', 'E', 'F'}; 
 int freq[]    = { 5,  9, 12, 13, 16, 45}; 
@@ -89,7 +94,7 @@ Node* newNode = createNode('$', left->freq + right->freq);
 newNode->left = left; 
 newNode->right = right; 
 insertHeap(heap, &size, newNode); 
-} 
+}
 Node* root = heap[0]; 
 int code[20]; 
 printf("Huffman Codes:\n"); 
